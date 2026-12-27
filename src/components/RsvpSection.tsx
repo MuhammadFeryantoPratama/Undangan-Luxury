@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
-import { Reveal } from "./Reveal";
 
 interface RsvpSectionProps {
   guestName?: string;
@@ -46,11 +45,8 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
   };
 
   return (
-    <section
-      id="rsvp"
-      className="relative bg-[#f8f4ee] px-4 py-14 text-center"
-    >
-      <Reveal className="relative mx-auto flex w-full max-w-[360px] flex-col items-center">
+    <div className="relative flex w-full flex-col items-center justify-center bg-[#f8f4ee] px-4 py-8 text-center">
+      <div className="relative mx-auto flex w-full max-w-[350px] flex-col items-center">
         {/* Oval Gold Frame */}
         <div className="relative flex w-full aspect-[3/4] max-w-[340px] flex-col items-center justify-center">
           <Image
@@ -105,7 +101,7 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
 
         {/* Extra spacer for overlapping envelope */}
         <div className="h-14" />
-      </Reveal>
+      </div>
 
       {/* RSVP Modal */}
       <AnimatePresence>
@@ -269,6 +265,6 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </div>
   );
 }
