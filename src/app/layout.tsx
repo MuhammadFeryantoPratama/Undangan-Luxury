@@ -5,7 +5,7 @@ import "./globals.css";
 const greatVibes = Great_Vibes({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-script",
+  variable: "--font-great-vibes",
   display: "swap",
 });
 
@@ -13,14 +13,14 @@ const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  variable: "--font-sans",
+  variable: "--font-montserrat",
   display: "swap",
 });
 

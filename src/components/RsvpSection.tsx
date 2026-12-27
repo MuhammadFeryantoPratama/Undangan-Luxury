@@ -61,17 +61,17 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
             className="pointer-events-none select-none object-contain"
           />
 
-          <div className="relative z-10 flex flex-col items-center px-12 pb-16 pt-6">
-            <h2 className="font-script text-[52px] leading-none text-[#4a3525]">
+          <div className="relative z-10 flex flex-col items-center px-10 pb-20 pt-4 sm:px-12 sm:pb-20 sm:pt-6">
+            <h2 className="font-script text-[46px] leading-none text-[#4a3525] sm:text-[52px]">
               RSVP
             </h2>
-            <p className="mt-4 font-serif text-[13.5px] leading-[1.6] tracking-[0.04em] text-[#4a3525] uppercase">
+            <p className="mt-3 font-serif text-[12.5px] leading-[1.55] tracking-[0.04em] text-[#4a3525] uppercase sm:mt-4 sm:text-[13.5px]">
               We would be honored to celebrate our special day with you.
             </p>
-            <p className="mt-3 font-serif text-[12.5px] leading-[1.6] tracking-[0.04em] text-[#6d5442] uppercase">
+            <p className="mt-2.5 font-serif text-[11.5px] leading-[1.55] tracking-[0.04em] text-[#6d5442] uppercase sm:mt-3 sm:text-[12.5px]">
               Please confirm your attendance by filling out the form below.
             </p>
-            <p className="mt-3 font-sans text-[9.5px] font-medium tracking-[0.18em] text-[#8c6a32] uppercase">
+            <p className="mt-2.5 font-sans text-[8.5px] font-medium tracking-[0.16em] text-[#8c6a32] uppercase sm:mt-3 sm:text-[9.5px]">
               Kindly reply by June 1, 2026
             </p>
           </div>

@@ -11,9 +11,9 @@
   --color-taupe: #b5a495;
   --color-dune: #dfd3c3;
 
-  --font-script: var(--font-script), "Great Vibes", cursive;
-  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans), "Montserrat", Arial, sans-serif;
+  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-montserrat), "Montserrat", Arial, sans-serif;
 }
 
 @layer utilities {
