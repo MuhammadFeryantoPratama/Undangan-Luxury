@@ -45,62 +45,61 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
   };
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center bg-[#f8f4ee] px-4 py-8 text-center">
-      <div className="relative mx-auto flex w-full max-w-[350px] flex-col items-center">
+    <div className="relative flex h-[100dvh] w-full flex-col items-center justify-center bg-[#faf7f2] px-2 text-center">
+      <div className="relative mx-auto flex w-full max-w-[390px] flex-col items-center">
         {/* Oval Gold Frame */}
-        <div className="relative flex w-full aspect-[3/4] max-w-[340px] flex-col items-center justify-center">
+        <div className="relative flex w-full aspect-[3/3.9] max-w-[385px] flex-col items-center justify-start pt-[78px] sm:pt-[86px]">
           <Image
             src="/images/frame-oval-gold.png"
             alt="Gold oval frame"
             fill
-            sizes="340px"
+            sizes="385px"
             className="pointer-events-none select-none object-contain"
           />
 
-          <div className="relative z-10 flex flex-col items-center px-10 pb-20 pt-4 sm:px-12 sm:pb-20 sm:pt-6">
-            <h2 className="font-script text-[46px] leading-none text-[#4a3525] sm:text-[52px]">
+          <div className="relative z-10 flex flex-col items-center px-12 text-center sm:px-14">
+            <h2 className="font-script text-[52px] leading-none text-[#4a3525] sm:text-[58px]">
               RSVP
             </h2>
-            <p className="mt-3 font-serif text-[12.5px] leading-[1.55] tracking-[0.04em] text-[#4a3525] uppercase sm:mt-4 sm:text-[13.5px]">
-              We would be honored to celebrate our special day with you.
+            <p className="mt-4 font-serif text-[12px] leading-[1.45] tracking-[0.06em] text-[#4a3525] uppercase sm:text-[13px]">
+              We will be very happy to see you at our celebration!
             </p>
-            <p className="mt-2.5 font-serif text-[11.5px] leading-[1.55] tracking-[0.04em] text-[#6d5442] uppercase sm:mt-3 sm:text-[12.5px]">
+            <p className="mt-3 font-serif text-[12px] leading-[1.45] tracking-[0.06em] text-[#4a3525] uppercase sm:text-[13px]">
               Please confirm your attendance by filling out the form below.
             </p>
-            <p className="mt-2.5 font-sans text-[8.5px] font-medium tracking-[0.16em] text-[#8c6a32] uppercase sm:mt-3 sm:text-[9.5px]">
-              Kindly reply by June 1, 2026
+            <p className="mt-3 font-serif text-[11.5px] leading-[1.4] tracking-[0.05em] text-[#4a3525] uppercase sm:text-[12.5px]">
+              We look forward to your reply by 01.04.2026
             </p>
           </div>
 
-          {/* Envelope trigger button overlapping bottom of frame */}
+          {/* Open Cream Envelope with Wax Seal overlapping bottom of oval */}
           <motion.button
             type="button"
             onClick={() => {
               setSubmitted(false);
               setIsOpen(true);
             }}
-            whileHover={{ y: -4, scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ y: -4, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             aria-label="Open RSVP form"
-            className="group absolute -bottom-10 z-20 flex flex-col items-center focus:outline-none cursor-pointer"
+            className="group absolute -bottom-16 z-20 flex flex-col items-center focus:outline-none cursor-pointer sm:-bottom-18"
           >
-            <div className="relative h-[165px] w-[195px] drop-shadow-[0_14px_22px_rgba(42,26,18,0.28)] transition-transform duration-300">
+            <div className="relative h-[225px] w-[245px] drop-shadow-[0_14px_26px_rgba(42,26,18,0.22)] transition-transform duration-300 sm:h-[245px] sm:w-[265px]">
               <Image
                 src="/images/envelope-seal.png"
                 alt="Open RSVP envelope"
                 fill
-                sizes="195px"
+                sizes="265px"
                 className="object-contain"
               />
             </div>
-            <span className="-mt-2 inline-flex items-center rounded-full border border-[#c8a365]/60 bg-[#f5efe6] px-5 py-1.5 font-sans text-[9.5px] font-medium tracking-[0.22em] text-[#4a3525] uppercase shadow-sm transition-colors group-hover:bg-[#4a3525] group-hover:text-[#f5efe6]">
+            <span className="pointer-events-none absolute bottom-5 font-serif text-[11px] tracking-[0.14em] text-[#6d5442] uppercase transition-colors group-hover:text-[#3a281d]">
               Tap to Open
             </span>
           </motion.button>
         </div>
 
-        {/* Extra spacer for overlapping envelope */}
-        <div className="h-14" />
+        <div className="h-16" />
       </div>
 
       {/* RSVP Modal */}
@@ -120,9 +119,8 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[390px] overflow-hidden rounded-[28px] border border-[#c8a365]/50 bg-[#f8f4ee] shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+              className="relative w-full max-w-[390px] overflow-hidden rounded-[28px] border border-[#c8a365]/50 bg-[#faf7f2] shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
             >
-              {/* Decorative top header */}
               <div className="relative bg-[#2a1a12] px-6 py-6 text-center">
                 <button
                   type="button"
@@ -143,12 +141,19 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
               <div className="px-6 py-6 text-left">
                 {submitted ? (
                   <div className="flex flex-col items-center py-6 text-center">
-                    <CheckCircle2 className="h-12 w-12 text-[#8c6a32]" strokeWidth={1.5} />
+                    <CheckCircle2
+                      className="h-12 w-12 text-[#8c6a32]"
+                      strokeWidth={1.5}
+                    />
                     <h4 className="mt-4 font-script text-[38px] leading-none text-[#4a3525]">
                       Thank You!
                     </h4>
                     <p className="mt-3 font-serif text-[16px] leading-relaxed text-[#5e4636]">
-                      Dear <span className="font-semibold text-[#3a281d]">{name}</span>,{" "}
+                      Dear{" "}
+                      <span className="font-semibold text-[#3a281d]">
+                        {name}
+                      </span>
+                      ,{" "}
                       {attendance === "yes"
                         ? `we are delighted that you will join us (${guests} ${
                             Number(guests) === 1 ? "guest" : "guests"
@@ -240,7 +245,7 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
                         htmlFor="rsvp-message"
                         className="mb-1.5 block font-sans text-[9.5px] font-semibold tracking-[0.2em] text-[#6d5442] uppercase"
                       >
-                        Wishes & Notes
+                        Wishes &amp; Notes
                       </label>
                       <textarea
                         id="rsvp-message"

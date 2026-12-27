@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Check, ChevronDown, Copy, Heart, MapPin, Phone } from "lucide-react";
+import { Heart } from "lucide-react";
 import { CountdownTimer } from "./CountdownTimer";
 import { PageSlide } from "./PageSlide";
 import { RsvpSection } from "./RsvpSection";
@@ -18,45 +17,57 @@ const TIMELINE_EVENTS = [
     time: "15:00",
     title: "Gathering",
     description:
-      "Time will fly by with champagne, soft melodies, and warm conversation with dear guests.",
+      "TIME WILL FLY BY WITH CHAMPAGNE AND WARM CONVERSATION WITH OTHER GUESTS",
     icon: "/images/timeline-icons/gathering.png",
   },
   {
     time: "16:00",
     title: "Ceremony",
     description:
-      "Please keep a handkerchief nearby for a heartfelt moment as we exchange our vows.",
+      "JUST IN CASE, PREPARE A HANDKERCHIEF FOR A TOUCHING MOMENT",
     icon: "/images/timeline-icons/ceremony.png",
   },
   {
     time: "17:00",
     title: "Banquet",
     description:
-      "An evening of fine dining, joyful laughter, dancing, and unforgettable celebration.",
+      "THERE WILL BE LOTS OF DANCING, JOY, AND OF COURSE, TOASTS",
     icon: "/images/timeline-icons/banquet.png",
   },
 ];
 
 const DRESS_CODE_COLORS = [
-  { name: "Vanilla", hex: "#F5EFE6", border: true },
-  { name: "Umber", hex: "#4A3525", border: false },
-  { name: "Silver", hex: "#C0C0C0", border: false },
-  { name: "Classic Taupe", hex: "#B5A495", border: false },
-  { name: "Soft Dune", hex: "#DFD3C3", border: true },
-  { name: "Black", hex: "#1A1A1A", border: false },
-];
-
-// 4 Frames = 9 Pages total (Frame 1-3: 2 pages each, Frame 4: 3 pages)
-const SLIDES = [
-  { id: "page-1", frame: 1, label: "Hero" },
-  { id: "page-2", frame: 1, label: "Calendar" },
-  { id: "page-3", frame: 2, label: "Venue" },
-  { id: "page-4", frame: 2, label: "Timeline" },
-  { id: "page-5", frame: 3, label: "Dress Code" },
-  { id: "page-6", frame: 3, label: "Wishes" },
-  { id: "page-7", frame: 4, label: "Gift Note" },
-  { id: "page-8", frame: 4, label: "RSVP" },
-  { id: "page-9", frame: 4, label: "Closing" },
+  {
+    name: "VANILLA",
+    background: "#F5EFE6",
+    border: true,
+  },
+  {
+    name: "UMBER",
+    background: "#3D322C",
+    border: false,
+  },
+  {
+    name: "SILVER",
+    background:
+      "linear-gradient(135deg, #d9dce0 0%, #aeb3ba 50%, #e4e6e9 100%)",
+    border: false,
+  },
+  {
+    name: "CLASSIC TAUPE",
+    background: "#CFC5B6",
+    border: false,
+  },
+  {
+    name: "SOFT DUNE",
+    background: "#EAE1D3",
+    border: true,
+  },
+  {
+    name: "BLACK",
+    background: "#1A1A1A",
+    border: false,
+  },
 ];
 
 export function WeddingInvitation() {
@@ -64,289 +75,170 @@ export function WeddingInvitation() {
   const rawGuest = searchParams.get("to");
   const guestName = rawGuest ? rawGuest.replace(/\+/g, " ").trim() : "";
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    const sections = SLIDES.map((s) => document.getElementById(s.id)).filter(
-      Boolean
-    ) as HTMLElement[];
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = SLIDES.findIndex((s) => s.id === entry.target.id);
-            if (idx !== -1) setActiveIndex(idx);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollToSlide = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const handleCopyAccount = async () => {
-    try {
-      await navigator.clipboard.writeText("1234 5678 9012 3456");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      // Fallback ignored if clipboard unavailable
-    }
-  };
-
-  const activeSlide = SLIDES[activeIndex];
-  const isDarkSlide = [1, 2, 5, 6, 8].includes(activeIndex);
-
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#261811]">
-      {/* Subtle full-screen outer satin background on desktop */}
+      {/* Outer dark satin brown background on desktop */}
       <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-45"
+        className="pointer-events-none fixed inset-0 z-0 opacity-65"
         style={{
           backgroundImage: "url('/images/bg-satin-brown.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#1e120c]/60 via-[#2a1a12]/40 to-[#1a0f0a]/75" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#1c100a]/45 via-[#2a1a12]/25 to-[#1a0f0a]/55" />
 
-      {/* Centered Mobile-First Vertical Snap Container (9 Pages / 4 Frames) */}
+      {/* Centered Mobile-First Vertical Column (max-width 430px) */}
       <main
         id="invitation-scroll"
-        className="relative z-10 mx-auto h-[100dvh] w-full max-w-[430px] snap-y snap-mandatory overflow-y-auto overflow-x-hidden bg-[#f8f4ee] shadow-[0_0_70px_rgba(0,0,0,0.65)]"
+        className="relative z-10 mx-auto h-[100dvh] w-full max-w-[430px] snap-y snap-mandatory overflow-y-auto overflow-x-hidden bg-[#faf7f2] shadow-[0_0_70px_rgba(0,0,0,0.65)]"
       >
-        {/* Minimal Fixed Frame/Page Navigation Dots inside the 430px container */}
-        <div
-          aria-label="Page navigation"
-          className="pointer-events-auto fixed right-2 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-2 sm:right-[calc(50%-205px)]"
-        >
-          {SLIDES.map((slide, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => scrollToSlide(slide.id)}
-                title={`Frame ${slide.frame} — ${slide.label}`}
-                aria-label={`Go to ${slide.label}`}
-                className={`rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "h-5 w-1.5 bg-[#c8a365] shadow-[0_0_8px_rgba(200,163,101,0.7)]"
-                    : isDarkSlide
-                    ? "h-1.5 w-1.5 bg-[#f5efe6]/45 hover:bg-[#ecd7a7]"
-                    : "h-1.5 w-1.5 bg-[#4a3525]/30 hover:bg-[#8c6a32]"
-                }`}
-              />
-            );
-          })}
-          <span
-            className={`mt-1 font-sans text-[8px] font-medium tracking-wider transition-colors ${
-              isDarkSlide ? "text-[#ecd7a7]/80" : "text-[#6d5442]/80"
-            }`}
-          >
-            {activeIndex + 1}/9
-          </span>
-        </div>
-
         {/* ============================================================
-            FRAME 1 — PAGE 1/9: HERO SECTION
+            FRAME 1 — PAGE 1/9: HERO
+            Exact match: Full-bleed forest couple photo with curved bottom,
+            gold script names overlaid directly on top canopy,
+            gold baroque flourish right under bottom curve, date below.
         ============================================================ */}
-        <PageSlide id="page-1" className="bg-[#f8f4ee]" initialVisible>
-          <div className="flex h-[100dvh] flex-col justify-between bg-[#f8f4ee]">
-            <div className="relative flex-1 overflow-hidden">
-              {/* Curved dark brown satin backdrop */}
-              <div className="relative h-[74%] min-h-[390px] w-full overflow-hidden rounded-b-[215px]">
-                <Image
-                  src="/images/bg-satin-brown.jpg"
-                  alt="Dark brown satin background"
-                  fill
-                  priority
-                  sizes="430px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#1c100a]/65 via-[#2a1911]/35 to-[#1c100a]/55" />
+        <PageSlide id="page-1" className="bg-[#faf7f2]" initialVisible>
+          <div className="relative flex h-[100dvh] w-full flex-col bg-[#faf7f2]">
+            {/* Full-bleed couple photo with curved bottom edge */}
+            <div className="relative h-[70%] w-full overflow-hidden rounded-b-[230px]">
+              <Image
+                src="/images/couple.jpg"
+                alt="Tamerlan and Anastasia"
+                fill
+                priority
+                sizes="430px"
+                className="object-cover object-center"
+              />
+              {/* Soft dark vignette at top for gold calligraphy legibility */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-[#18120c]/75 via-[#18120c]/30 to-transparent" />
 
-                {/* Couple Name Calligraphy */}
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 px-6 pt-10 text-center"
-                >
-                  <p className="font-sans text-[8.5px] font-medium tracking-[0.34em] text-[#ecd7a7]/90 uppercase">
-                    The Wedding Of
-                  </p>
-                  <h1 className="mt-2 font-script text-[52px] leading-[0.95] text-gold-gradient text-gold-shadow sm:text-[56px]">
-                    Tamerlan
-                  </h1>
-                  <p className="font-script text-[30px] leading-none text-[#e5c989]">
-                    &amp;
-                  </p>
-                  <h1 className="font-script text-[52px] leading-[0.95] text-gold-gradient text-gold-shadow sm:text-[56px]">
-                    Anastasia
-                  </h1>
-                </motion.div>
-
-                {/* Circular Couple Photo inside curved bottom */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{
-                    duration: 0.95,
-                    delay: 0.15,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="absolute bottom-0 left-1/2 z-10 h-[230px] w-[230px] -translate-x-1/2 overflow-hidden rounded-full border-[3px] border-[#e8d2a0]/75 shadow-[0_12px_30px_rgba(0,0,0,0.45)] sm:h-[250px] sm:w-[250px]"
-                >
-                  <Image
-                    src="/images/couple.jpg"
-                    alt="Tamerlan and Anastasia"
-                    fill
-                    priority
-                    sizes="250px"
-                    className="object-cover object-top"
-                  />
-                </motion.div>
-              </div>
-
-              {/* Baroque gold flourish under circular photo */}
+              {/* Gold Calligraphy Name directly over forest */}
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className="pointer-events-none relative z-20 mx-auto -mt-[42px] h-[88px] w-[180px]"
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 px-4 pt-9 text-center"
               >
-                <Image
-                  src="/images/frame-round-gold.png"
-                  alt="Gold baroque frame ornament"
-                  fill
-                  priority
-                  sizes="180px"
-                  className="object-contain"
-                />
-              </motion.div>
-
-              {/* Date & Guest Name */}
-              <div className="px-6 pt-1 text-center">
-                <p className="font-serif text-[32px] font-medium italic tracking-[0.12em] text-[#9b7438]">
-                  26 / 06 / 2026
+                <h1 className="font-script text-[62px] leading-[0.88] text-gold-gradient drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)] sm:text-[66px]">
+                  Tamerlan
+                </h1>
+                <p className="font-script text-[38px] leading-[0.85] text-[#ebd29a] drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)]">
+                  &amp;
                 </p>
-                {guestName && (
-                  <div className="mt-2 inline-flex flex-col items-center rounded-2xl border border-[#c8a365]/35 bg-[#f5efe6] px-5 py-1.5">
-                    <span className="font-sans text-[8px] font-medium tracking-[0.26em] text-[#8c6a32] uppercase">
-                      Specially Invited
-                    </span>
-                    <span className="font-serif text-[17px] font-semibold text-[#3a281d]">
-                      {guestName}
-                    </span>
-                  </div>
-                )}
-              </div>
+                <h1 className="font-script text-[62px] leading-[0.88] text-gold-gradient drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)] sm:text-[66px]">
+                  Anastasia
+                </h1>
+              </motion.div>
             </div>
 
-            {/* Scroll prompt */}
-            <button
-              type="button"
-              onClick={() => scrollToSlide("page-2")}
-              className="flex flex-col items-center pb-4 pt-1 text-[#8c6a32]/85 transition hover:text-[#4a3525] cursor-pointer"
+            {/* Baroque Gold Flourish hanging right on the curved bottom edge */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="pointer-events-none relative z-20 mx-auto -mt-[46px] h-[96px] w-[196px]"
             >
-              <span className="font-sans text-[8px] font-medium tracking-[0.26em] uppercase">
-                Scroll
-              </span>
-              <motion.div
-                animate={{ y: [0, 4, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <ChevronDown className="h-4 w-4" strokeWidth={1.5} />
-              </motion.div>
-            </button>
+              <Image
+                src="/images/frame-round-gold.png"
+                alt="Gold baroque flourish"
+                fill
+                priority
+                sizes="196px"
+                className="object-contain"
+              />
+            </motion.div>
+
+            {/* Clean ivory bottom strip with italic gold date */}
+            <div className="flex flex-1 flex-col items-center justify-center pb-8 text-center">
+              <p className="font-serif text-[34px] font-medium italic tracking-[0.12em] text-[#9b7438] drop-shadow-[0_3px_8px_rgba(155,116,56,0.28)] sm:text-[38px]">
+                26 / 06 / 2026
+              </p>
+              {guestName && (
+                <p className="mt-2 font-serif text-[17px] italic tracking-[0.06em] text-[#5e4636]">
+                  Dear {guestName}
+                </p>
+              )}
+            </div>
           </div>
         </PageSlide>
 
         {/* ============================================================
             FRAME 1 — PAGE 2/9: INTRO, CALENDAR & COUNTDOWN
+            Exact match: Arch dark satin card with pearl swag & tassel,
+            June 2026 calendar layered over big script "June",
+            floral + gold ribbon overlapping bottom, clean countdown below.
         ============================================================ */}
-        <PageSlide id="page-2" className="bg-[#f8f4ee] px-3 py-3">
-          <div className="flex h-[calc(100dvh-24px)] flex-col justify-between">
-            <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-t-[200px] rounded-b-[40px] pb-14 pt-20 shadow-[0_18px_40px_rgba(42,26,18,0.22)]">
+        <PageSlide id="page-2" className="bg-[#faf7f2] px-1 pt-2 pb-1">
+          <div className="relative flex h-[calc(100dvh-12px)] w-full flex-col justify-between">
+            <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-t-[215px] rounded-b-[46px] pb-16 pt-24">
               <Image
                 src="/images/bg-satin-dark.jpg"
-                alt="Dark satin arch background"
+                alt="Dark satin background"
                 fill
-                sizes="406px"
+                sizes="422px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#1e120c]/55 via-[#2a1a12]/35 to-[#1e120c]/75" />
+              <div className="absolute inset-0 bg-[#1a0f0a]/20" />
 
-              {/* Pearl swag + gold chain + tassel at top of arch */}
-              <div className="pointer-events-none absolute -top-2 left-1/2 z-10 h-[105px] w-[112%] -translate-x-1/2">
+              {/* Layered gold chain, pearl swag & central gold tassel */}
+              <div className="pointer-events-none absolute -top-2 left-1/2 z-10 h-[115px] w-[114%] -translate-x-1/2">
                 <Image
                   src="/images/gold-chain-thin.png"
                   alt=""
                   fill
-                  sizes="460px"
-                  className="object-contain opacity-85"
+                  sizes="480px"
+                  className="object-contain opacity-90"
                 />
               </div>
-              <div className="pointer-events-none absolute top-0 left-1/2 z-10 h-[98px] w-[108%] -translate-x-1/2">
+              <div className="pointer-events-none absolute top-0 left-1/2 z-10 h-[112px] w-[110%] -translate-x-1/2">
                 <Image
                   src="/images/pearl-swag.png"
-                  alt="Pearl swag decoration"
+                  alt="Pearl swag"
                   fill
-                  sizes="440px"
+                  sizes="460px"
                   className="object-contain"
                 />
               </div>
-              <div className="pointer-events-none absolute top-0 left-1/2 z-10 h-[78px] w-[52px] -translate-x-1/2">
+              <div className="pointer-events-none absolute -top-1 left-1/2 z-10 h-[86px] w-[54px] -translate-x-1/2">
                 <Image
                   src="/images/gold-tassel.png"
                   alt="Gold tassel"
                   fill
-                  sizes="52px"
+                  sizes="54px"
                   className="object-contain"
                 />
               </div>
 
-              {/* Welcome Text */}
-              <div className="relative z-10 px-6 text-center">
-                <h2 className="font-script text-[42px] leading-tight text-gold-gradient text-gold-shadow sm:text-[46px]">
+              {/* Greeting */}
+              <div className="relative z-10 px-8 text-center">
+                <h2 className="font-script text-[48px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                   {guestName ? `Dear ${guestName}!` : "Dear Guests!"}
                 </h2>
-                <p className="mx-auto mt-2.5 max-w-[285px] font-serif text-[13px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
-                  We would be deeply honored to share the most important day of
-                  our lives — the beginning of our forever together!
+                <p className="mx-auto mt-3 max-w-[270px] font-serif text-[12px] leading-[1.55] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+                  We will be happy to share with you the most important day for
+                  us — the day our family is born!
                 </p>
               </div>
 
-              {/* Date & June 2026 Calendar */}
-              <div className="relative z-10 mt-5 px-5 text-center">
-                <p className="font-serif text-[23px] font-light italic tracking-[0.14em] text-[#e7cf9a]">
-                  26 / 06 / 2026
+              {/* Date + June 2026 Calendar over big script "June" */}
+              <div className="relative z-10 mt-6 px-5 text-center">
+                <p className="font-serif text-[28px] font-light italic tracking-[0.12em] text-[#ecd7a7]">
+                  26/06/2026
                 </p>
 
-                <div className="relative mt-1.5">
-                  <p className="pointer-events-none select-none font-script text-[46px] leading-none text-[#e5c989]/25">
+                <div className="relative mt-2">
+                  {/* Large background script month name */}
+                  <p className="pointer-events-none absolute inset-x-0 -top-2 select-none font-script text-[86px] leading-none text-[#e5c989]/30">
                     June
                   </p>
 
-                  <div className="-mt-5 grid grid-cols-7 gap-y-1.5 text-center">
+                  <div className="relative z-10 grid grid-cols-7 gap-y-2 pt-4 text-center">
                     {WEEK_DAYS.map((day) => (
                       <div
                         key={day}
-                        className="font-sans text-[8px] font-medium tracking-[0.16em] text-[#d9bc82]/85"
+                        className="font-sans text-[8.5px] font-medium tracking-[0.14em] text-[#f5efe6]/85"
                       >
                         {day}
                       </div>
@@ -361,15 +253,15 @@ export function WeddingInvitation() {
                         >
                           {isWeddingDay && (
                             <Heart
-                              className="absolute h-7 w-7 text-[#ecd297] drop-shadow-[0_0_8px_rgba(236,210,151,0.5)]"
-                              strokeWidth={1.35}
+                              className="absolute h-7 w-7 text-[#ecd7a7]"
+                              strokeWidth={1.3}
                             />
                           )}
                           <span
-                            className={`relative z-10 font-serif text-[14px] italic tabular-nums ${
+                            className={`relative z-10 font-serif text-[15px] italic tabular-nums ${
                               isWeddingDay
-                                ? "font-bold text-[#fff7e3]"
-                                : "text-[#f5efe6]/90"
+                                ? "font-bold text-white"
+                                : "text-[#f5efe6]/95"
                             }`}
                           >
                             {day}
@@ -382,122 +274,118 @@ export function WeddingInvitation() {
               </div>
             </div>
 
-            {/* Floral Ribbon overlapping bottom edge */}
-            <div className="pointer-events-none relative z-20 -mt-20 -mb-6 flex items-end justify-start">
-              <div className="relative -ml-3 h-[115px] w-[170px]">
+            {/* Large floral & gold ribbon sweeping across bottom edge */}
+            <div className="pointer-events-none relative z-20 -mt-28 -mb-4 flex items-end justify-start">
+              <div className="relative -ml-2 h-[155px] w-[265px]">
                 <Image
                   src="/images/floral-ribbon.png"
-                  alt="Floral and gold ribbon decoration"
+                  alt="White roses and gold satin ribbon"
                   fill
-                  sizes="170px"
-                  className="object-contain object-left-bottom drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]"
+                  sizes="265px"
+                  className="object-contain object-left-bottom"
                 />
               </div>
             </div>
 
-            {/* Interactive Countdown Timer */}
-            <div className="relative z-10 -mt-2 pb-1">
+            {/* Countdown Timer on clean ivory background */}
+            <div className="relative z-10 -mt-4">
               <CountdownTimer />
             </div>
           </div>
         </PageSlide>
 
         {/* ============================================================
-            FRAME 2 — PAGE 3/9: VENUE (LOKASI)
+            FRAME 2 — PAGE 3/9: VENUE
+            Exact match: Full-width dark satin panel with rounded bottom,
+            gold & cream torn edge full-width across top,
+            script title, uppercase address, plain cream pill "OPEN MAP",
+            and large crystal chandelier centered below.
         ============================================================ */}
-        <PageSlide id="page-3" className="bg-[#f8f4ee]">
-          <div className="relative flex h-[100dvh] flex-col items-center justify-center overflow-hidden px-6 pb-8 pt-24 text-center">
+        <PageSlide id="page-3" className="bg-[#faf7f2] pb-6">
+          <div className="relative flex h-[calc(100dvh-24px)] w-full flex-col items-center justify-start overflow-hidden rounded-b-[46px] text-center">
             <Image
               src="/images/bg-satin-dark.jpg"
-              alt="Dark satin venue background"
+              alt="Dark satin background"
               fill
               sizes="430px"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1e120c]/55 via-[#2a1a12]/40 to-[#1e120c]/80" />
+            <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            {/* Gold Torn Paper Edge at Top */}
-            <div className="pointer-events-none absolute left-0 right-0 -top-2 z-10 h-[140px] w-full">
+            {/* Liquid Gold & Cream Tear Edge across top */}
+            <div className="pointer-events-none relative z-10 -mt-2 h-[150px] w-full shrink-0">
               <Image
                 src="/images/gold-tear-edge.png"
-                alt="Gold torn edge accent"
+                alt="Gold torn paint edge"
                 fill
                 sizes="430px"
                 className="object-cover object-top"
               />
             </div>
 
-            <div className="relative z-10 mt-4">
-              <p className="font-sans text-[8.5px] font-medium tracking-[0.28em] text-[#d9bc82]/85 uppercase">
-                Location
-              </p>
-              <h2 className="mt-1 font-script text-[52px] leading-tight text-gold-gradient text-gold-shadow">
+            <div className="relative z-10 mt-2 px-6">
+              <h2 className="font-script text-[52px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 The Venue
               </h2>
-              <p className="mt-4 font-sans text-[10.5px] font-medium tracking-[0.22em] text-[#ecd7a7] uppercase">
-                Grand Conservatory Estate
-              </p>
-              <p className="mx-auto mt-2 max-w-[260px] font-serif text-[16px] leading-[1.6] tracking-[0.04em] text-[#f5efe6]/90">
-                189 Lesnaya Street, Pine Pavilion
-                <br />
+              <p className="mt-4 font-serif text-[13px] leading-[1.55] tracking-[0.08em] text-[#f5efe6]/90 uppercase">
                 Krasnoyarsk
+                <br />
+                Event House &ldquo;Pines&rdquo;
+                <br />
+                189 Lesnaya Street
               </p>
 
-              <motion.a
+              <a
                 href="https://maps.google.com/?q=189+Lesnaya+Street+Krasnoyarsk"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#f5efe6] px-10 py-2.5 font-sans text-[10.5px] font-semibold tracking-[0.24em] text-[#4a3525] uppercase shadow-[0_6px_18px_rgba(0,0,0,0.28)] transition-colors hover:bg-[#ecd7a7]"
+                className="mt-6 inline-block rounded-full bg-[#f6efe6] px-16 py-2.5 font-serif text-[16px] font-medium tracking-[0.16em] text-[#9b7438] uppercase shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:bg-white"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#8c6a32]" />
                 Open Map
-              </motion.a>
+              </a>
             </div>
 
-            {/* Chandelier Illustration */}
-            <div className="relative z-10 mx-auto mt-6 h-[240px] w-[220px] sm:h-[260px] sm:w-[235px]">
+            {/* Crystal Chandelier */}
+            <div className="relative z-10 mt-4 w-[280px] flex-1 max-h-[360px]">
               <Image
                 src="/images/chandelier.png"
-                alt="Crystal chandelier illustration"
+                alt="Crystal chandelier"
                 fill
-                sizes="235px"
-                className="object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]"
+                sizes="280px"
+                className="object-contain object-top drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]"
               />
             </div>
           </div>
         </PageSlide>
 
         {/* ============================================================
-            FRAME 2 — PAGE 4/9: TIMELINE ACARA
+            FRAME 2 — PAGE 4/9: TIMELINE
+            Exact match: Ivory background, thick chocolate-brown bordered
+            tall capsule arch card filled with cream floral art.
         ============================================================ */}
-        <PageSlide id="page-4" className="bg-[#f8f4ee] px-5 py-6">
-          <div className="relative mx-auto flex h-[calc(100dvh-48px)] w-full flex-col justify-center overflow-hidden rounded-[190px] border-[4px] border-[#4a3525] px-6 py-10 shadow-[0_16px_38px_rgba(42,26,18,0.16)]">
+        <PageSlide id="page-4" className="bg-[#faf7f2] px-6 py-5">
+          <div className="relative mx-auto flex h-[calc(100dvh-40px)] w-full max-w-[355px] flex-col justify-center overflow-hidden rounded-[180px] border-[10px] border-[#4a3525] px-6 py-10 text-center">
             <Image
               src="/images/bg-floral-cream.jpg"
               alt="Cream floral background"
               fill
-              sizes="390px"
+              sizes="355px"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-[#f8f4ee]/40" />
+            <div className="absolute inset-0 bg-[#faf7f2]/25" />
 
-            <div className="relative z-10 text-center">
-              <h2 className="font-script text-[48px] leading-none text-[#4a3525] sm:text-[52px]">
+            <div className="relative z-10">
+              <h2 className="font-script text-[52px] leading-none text-[#7c5d3a]">
                 Timeline
               </h2>
 
-              <div className="relative mx-auto mt-6 flex flex-col items-center gap-5 sm:gap-6">
-                {/* Center subtle vertical line */}
-                <div className="pointer-events-none absolute top-4 bottom-4 left-1/2 w-[1px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#b59776]/60 to-transparent" />
-
+              <div className="mt-6 flex flex-col items-center gap-6">
                 {TIMELINE_EVENTS.map((event) => (
                   <div
                     key={event.time}
-                    className="relative z-10 flex w-full flex-col items-center"
+                    className="flex flex-col items-center text-center"
                   >
-                    <div className="relative h-[68px] w-[68px] rounded-full bg-[#f8f4ee]/85 p-1 sm:h-[78px] sm:w-[78px]">
+                    <div className="relative h-[78px] w-[78px]">
                       <Image
                         src={event.icon}
                         alt={event.title}
@@ -506,13 +394,13 @@ export function WeddingInvitation() {
                         className="object-contain"
                       />
                     </div>
-                    <span className="mt-1 font-serif text-[20px] font-medium italic tracking-[0.08em] text-[#8c6a32]">
+                    <span className="mt-1 font-serif text-[20px] font-medium tracking-[0.06em] text-[#8c6a32]">
                       {event.time}
                     </span>
-                    <h3 className="font-script text-[32px] leading-tight text-[#4a3525] sm:text-[35px]">
+                    <h3 className="font-script text-[36px] leading-none text-[#7c5d3a]">
                       {event.title}
                     </h3>
-                    <p className="mx-auto mt-1 max-w-[235px] font-sans text-[8.5px] leading-[1.6] tracking-[0.14em] text-[#6d5442] uppercase">
+                    <p className="mx-auto mt-1.5 max-w-[215px] font-serif text-[10px] leading-[1.45] tracking-[0.06em] text-[#6d5442] uppercase">
                       {event.description}
                     </p>
                   </div>
@@ -524,45 +412,47 @@ export function WeddingInvitation() {
 
         {/* ============================================================
             FRAME 3 — PAGE 5/9: DRESS CODE
+            Exact match: Flowing gold ribbon across top & right edge,
+            clean ivory backdrop, framed double-outline palette panel
+            holding 6 color circles.
         ============================================================ */}
-        <PageSlide id="page-5" className="bg-[#f8f4ee]">
-          <div className="relative flex h-[100dvh] flex-col items-center justify-center overflow-hidden px-5 py-8 text-center">
-            {/* Flowing gold ribbon decoration at top */}
-            <div className="pointer-events-none absolute -top-2 left-1/2 h-[145px] w-[118%] -translate-x-1/2">
+        <PageSlide id="page-5" className="bg-[#faf7f2]">
+          <div className="relative flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-4 text-center">
+            {/* Flowing gold satin ribbon across top & curving right */}
+            <div className="pointer-events-none absolute -top-2 left-1/2 h-[185px] w-[112%] -translate-x-1/2">
               <Image
                 src="/images/gold-ribbon.png"
-                alt="Gold satin ribbon accent"
+                alt="Gold satin ribbon"
                 fill
                 sizes="480px"
-                className="object-cover object-center"
+                className="object-contain object-top"
               />
             </div>
 
-            <div className="relative z-10 mt-10">
+            <div className="relative z-10 mt-14 w-full max-w-[385px]">
               <h2 className="font-script text-[54px] leading-tight text-[#4a3525]">
                 Dress Code
               </h2>
-              <p className="mx-auto mt-3 max-w-[300px] font-serif text-[14px] leading-[1.65] tracking-[0.06em] text-[#5e4636] uppercase">
-                We would be delighted if you support the aesthetic of our
-                wedding and incorporate these suggested shades into your attire.
+              <p className="mx-auto mt-3 max-w-[290px] font-serif text-[12px] leading-[1.55] tracking-[0.06em] text-[#4a3525] uppercase">
+                We will be pleased if you support the style of our wedding and
+                use the suggested colors in your outfits.
               </p>
 
-              {/* 6 Color Swatch Palette inside decorative framed box */}
-              <div className="relative mx-auto mt-8 max-w-[350px] rounded-[42px] border border-[#b5a495] bg-[#f5efe6]/75 p-2 shadow-inner">
-                <div className="grid grid-cols-3 gap-x-3 gap-y-6 rounded-[36px] border border-[#d6c7b4] bg-[#fbf8f3] px-4 py-8">
+              {/* Double-outlined taupe rounded palette frame */}
+              <div className="mx-auto mt-10 rounded-[44px] border border-[#9e8f7f] bg-[#eae3d9] p-2.5 shadow-[0_6px_20px_rgba(42,26,18,0.08)]">
+                <div className="grid grid-cols-3 gap-x-2 gap-y-7 rounded-[36px] border border-[#b5a495]/60 bg-[#f6f1ea] px-4 py-8">
                   {DRESS_CODE_COLORS.map((color) => (
                     <div
                       key={color.name}
                       className="flex flex-col items-center text-center"
                     >
-                      <motion.div
-                        whileHover={{ scale: 1.08 }}
-                        className={`h-[64px] w-[64px] rounded-full shadow-[0_6px_14px_rgba(42,26,18,0.14)] ${
+                      <div
+                        className={`h-[72px] w-[72px] rounded-full shadow-[0_4px_10px_rgba(42,26,18,0.12)] sm:h-[78px] sm:w-[78px] ${
                           color.border ? "border border-[#d8cbb9]" : ""
                         }`}
-                        style={{ backgroundColor: color.hex }}
+                        style={{ background: color.background }}
                       />
-                      <span className="mt-2.5 font-sans text-[8.5px] font-medium leading-[1.3] tracking-[0.14em] text-[#5e4636] uppercase">
+                      <span className="mt-2.5 font-serif text-[10px] leading-[1.25] tracking-[0.08em] text-[#4a3525] uppercase">
                         {color.name}
                       </span>
                     </div>
@@ -575,168 +465,168 @@ export function WeddingInvitation() {
 
         {/* ============================================================
             FRAME 3 — PAGE 6/9: WISHES
+            Exact match: Rounded dark satin card with large floral & gold
+            ribbon across top corner, gold script title, two paragraphs
+            separated by baroque gold ornament dividers.
         ============================================================ */}
-        <PageSlide id="page-6" className="bg-[#f8f4ee] px-3 py-4">
-          <div className="relative flex h-[calc(100dvh-32px)] flex-col items-center justify-center overflow-hidden rounded-[42px] px-8 py-16 text-center shadow-[0_18px_40px_rgba(42,26,18,0.25)]">
+        <PageSlide id="page-6" className="bg-[#faf7f2] px-2 py-6">
+          <div className="relative flex h-[calc(100dvh-48px)] w-full flex-col items-center justify-center overflow-hidden rounded-[44px] px-8 py-12 text-center">
             <Image
               src="/images/bg-satin-dark.jpg"
-              alt="Dark satin wishes background"
+              alt="Dark satin background"
               fill
-              sizes="406px"
+              sizes="414px"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1e120c]/60 via-[#2a1a12]/45 to-[#1e120c]/75" />
+            <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            {/* Floral ribbon accent at top-left */}
-            <div className="pointer-events-none absolute -top-4 -left-4 z-10 h-[170px] w-[260px]">
-              <Image
-                src="/images/floral-ribbon.png"
-                alt="Floral accent"
-                fill
-                sizes="260px"
-                className="object-contain object-left-top drop-shadow-[0_10px_20px_rgba(0,0,0,0.28)]"
-              />
-            </div>
-
-            <div className="relative z-10 mt-14">
-              <h2 className="font-script text-[54px] leading-tight text-gold-gradient text-gold-shadow">
-                Wishes
-              </h2>
-
-              <p className="mx-auto mt-6 max-w-[280px] font-serif text-[14.5px] leading-[1.8] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
-                To keep our hands free for warm embraces, we would be grateful
-                for thoughtful gifts in envelopes.
-              </p>
-
-              {/* Baroque Ornament Divider */}
-              <div className="relative mx-auto my-7 h-[58px] w-[210px]">
-                <Image
-                  src="/images/ornament-divider.png"
-                  alt="Gold ornament divider"
-                  fill
-                  sizes="210px"
-                  className="object-contain"
-                />
-              </div>
-
-              <p className="mx-auto max-w-[280px] font-serif text-[14.5px] leading-[1.8] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
-                A lovely compliment to us would be a bottle of wine for our
-                family collection instead of cut flowers.
-              </p>
-            </div>
-          </div>
-        </PageSlide>
-
-        {/* ============================================================
-            FRAME 4 — PAGE 7/9: WEDDING GIFT / BLESSINGS
-        ============================================================ */}
-        <PageSlide id="page-7" className="bg-[#f8f4ee] px-3 py-4">
-          <div className="relative flex h-[calc(100dvh-32px)] flex-col items-center justify-center overflow-hidden rounded-[42px] px-7 py-14 text-center shadow-[0_18px_40px_rgba(42,26,18,0.25)]">
-            <Image
-              src="/images/bg-satin-dark.jpg"
-              alt="Dark satin gift background"
-              fill
-              sizes="406px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1e120c]/60 via-[#2a1a12]/45 to-[#1e120c]/75" />
-
-            <div className="pointer-events-none absolute -top-3 -left-3 z-10 h-[155px] w-[240px]">
+            {/* Large floral & gold ribbon sweeping across top-left */}
+            <div className="pointer-events-none absolute -top-6 -left-6 z-10 h-[220px] w-[340px]">
               <Image
                 src="/images/floral-ribbon.png"
                 alt="Floral gold ribbon"
                 fill
-                sizes="240px"
-                className="object-contain object-left-top opacity-95"
+                sizes="340px"
+                className="object-contain object-left-top"
               />
             </div>
 
-            <div className="relative z-10 mt-10 w-full max-w-[310px]">
-              <p className="font-sans text-[8.5px] font-medium tracking-[0.28em] text-[#d9bc82] uppercase">
-                Token of Love
-              </p>
-              <h2 className="mt-1 font-script text-[50px] leading-tight text-gold-gradient text-gold-shadow">
-                Wedding Gift
+            <div className="relative z-10 mt-20">
+              <h2 className="font-script text-[54px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                Wishes
               </h2>
-              <p className="mx-auto mt-3 font-serif text-[13.5px] leading-[1.7] tracking-[0.05em] text-[#f5efe6]/85 uppercase">
-                Your presence and prayers are our greatest gift. For those who
-                wish to send a token of love from afar:
+
+              <p className="mx-auto mt-5 max-w-[270px] font-serif text-[13px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+                So that our hands are free for hugs, we will be happy with light
+                gifts in envelopes
               </p>
 
-              <div className="relative mx-auto my-5 h-[48px] w-[180px]">
+              <div className="relative mx-auto my-8 h-[64px] w-[225px]">
                 <Image
                   src="/images/ornament-divider.png"
                   alt="Gold ornament divider"
                   fill
-                  sizes="180px"
+                  sizes="225px"
                   className="object-contain"
                 />
               </div>
 
-              <div className="rounded-3xl border border-[#c8a365]/40 bg-[#1e120c]/55 px-6 py-5 backdrop-blur-sm">
-                <p className="font-sans text-[9px] font-medium tracking-[0.24em] text-[#ecd7a7] uppercase">
-                  Private Bank Transfer
-                </p>
-                <p className="mt-2 font-serif text-[21px] tracking-[0.14em] text-[#fff6e3] tabular-nums">
-                  1234 5678 9012 3456
-                </p>
-                <p className="mt-1 font-sans text-[9px] tracking-[0.18em] text-[#d9bc82]/85 uppercase">
-                  Tamerlan &amp; Anastasia
-                </p>
-                <button
-                  type="button"
-                  onClick={handleCopyAccount}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#c8a365]/60 bg-[#f5efe6] px-6 py-2 font-sans text-[9.5px] font-semibold tracking-[0.2em] text-[#4a3525] uppercase transition hover:bg-[#ecd7a7] cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#8c6a32]" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5 text-[#8c6a32]" />
-                      Copy Number
-                    </>
-                  )}
-                </button>
+              <p className="mx-auto max-w-[270px] font-serif text-[13px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+                A pleasant compliment for us will be if, instead of flowers, you
+                decide to gift a bottle of wine for our family collection
+              </p>
+
+              <div className="relative mx-auto mt-8 h-[64px] w-[225px]">
+                <Image
+                  src="/images/ornament-divider.png"
+                  alt="Gold ornament divider"
+                  fill
+                  sizes="225px"
+                  className="object-contain"
+                />
               </div>
             </div>
           </div>
         </PageSlide>
 
         {/* ============================================================
-            FRAME 4 — PAGE 8/9: RSVP (KONFIRMASI KEHADIRAN)
+            FRAME 4 — PAGE 7/9: WISHES (Top card of Strip 4)
+            Exact match to Strip 4 top panel in reference image.
         ============================================================ */}
-        <PageSlide id="page-8" className="bg-[#f8f4ee]">
+        <PageSlide id="page-7" className="bg-[#faf7f2] px-2 py-6">
+          <div className="relative flex h-[calc(100dvh-48px)] w-full flex-col items-center justify-center overflow-hidden rounded-[44px] px-8 py-12 text-center">
+            <Image
+              src="/images/bg-satin-dark.jpg"
+              alt="Dark satin background"
+              fill
+              sizes="414px"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-[#1a0f0a]/15" />
+
+            <div className="pointer-events-none absolute -top-6 -left-6 z-10 h-[220px] w-[340px]">
+              <Image
+                src="/images/floral-ribbon.png"
+                alt="Floral gold ribbon"
+                fill
+                sizes="340px"
+                className="object-contain object-left-top"
+              />
+            </div>
+
+            <div className="relative z-10 mt-20">
+              <h2 className="font-script text-[54px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                Wishes
+              </h2>
+
+              <p className="mx-auto mt-5 max-w-[270px] font-serif text-[13px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+                So that our hands are free for hugs, we will be happy with light
+                gifts in envelopes
+              </p>
+
+              <div className="relative mx-auto my-8 h-[64px] w-[225px]">
+                <Image
+                  src="/images/ornament-divider.png"
+                  alt="Gold ornament divider"
+                  fill
+                  sizes="225px"
+                  className="object-contain"
+                />
+              </div>
+
+              <p className="mx-auto max-w-[270px] font-serif text-[13px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+                A pleasant compliment for us will be if, instead of flowers, you
+                decide to gift a bottle of wine for our family collection
+              </p>
+            </div>
+          </div>
+        </PageSlide>
+
+        {/* ============================================================
+            FRAME 4 — PAGE 8/9: RSVP
+            Exact match: Gold oval frame + overlapping wax-seal envelope.
+        ============================================================ */}
+        <PageSlide id="page-8" className="bg-[#faf7f2]">
           <RsvpSection guestName={guestName} />
         </PageSlide>
 
         {/* ============================================================
-            FRAME 4 — PAGE 9/9: CLOSING (PENUTUP)
+            FRAME 4 — PAGE 9/9: CLOSING
+            Exact match: Tall arched dark satin card, pearl swag & tassel,
+            WO contact text (no icons), white floral gazebo, gold script
+            "With love, Tamerlan & Anastasia!" at bottom.
         ============================================================ */}
-        <PageSlide id="page-9" className="bg-[#f8f4ee] px-3 pt-3">
-          <div className="relative flex h-[calc(100dvh-12px)] flex-col items-center justify-center overflow-hidden rounded-t-[200px] px-7 pb-10 pt-24 text-center shadow-[0_-12px_36px_rgba(42,26,18,0.2)]">
+        <PageSlide id="page-9" className="bg-[#faf7f2] px-1 pt-4">
+          <div className="relative flex h-[calc(100dvh-16px)] w-full flex-col items-center justify-between overflow-hidden rounded-t-[215px] px-6 pb-8 pt-28 text-center">
             <Image
               src="/images/bg-satin-dark.jpg"
-              alt="Dark satin closing background"
+              alt="Dark satin background"
               fill
-              sizes="406px"
+              sizes="422px"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1e120c]/55 via-[#2a1a12]/40 to-[#1a0f0a]/85" />
+            <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            {/* Pearl swag & gold tassel at top */}
-            <div className="pointer-events-none absolute top-1 left-1/2 z-10 h-[105px] w-[108%] -translate-x-1/2">
+            {/* Layered gold chain, pearl swag & central gold tassel */}
+            <div className="pointer-events-none absolute -top-2 left-1/2 z-10 h-[112px] w-[114%] -translate-x-1/2">
+              <Image
+                src="/images/gold-chain-thin.png"
+                alt=""
+                fill
+                sizes="480px"
+                className="object-contain opacity-90"
+              />
+            </div>
+            <div className="pointer-events-none absolute top-0 left-1/2 z-10 h-[110px] w-[110%] -translate-x-1/2">
               <Image
                 src="/images/pearl-swag.png"
                 alt="Pearl swag"
                 fill
-                sizes="440px"
+                sizes="460px"
                 className="object-contain"
               />
             </div>
-            <div className="pointer-events-none absolute top-0 left-1/2 z-10 h-[82px] w-[54px] -translate-x-1/2">
+            <div className="pointer-events-none absolute -top-1 left-1/2 z-10 h-[86px] w-[54px] -translate-x-1/2">
               <Image
                 src="/images/gold-tassel.png"
                 alt="Gold tassel"
@@ -747,44 +637,37 @@ export function WeddingInvitation() {
             </div>
 
             <div className="relative z-10">
-              <p className="mx-auto max-w-[270px] font-serif text-[13px] leading-[1.7] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
-                For any questions or assistance, please feel free to contact
-                our wedding organizer:
+              <p className="mx-auto max-w-[270px] font-serif text-[12px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+                For all questions you may contact our wedding organizer:
               </p>
-
               <a
                 href="tel:+79831815072"
-                className="mt-3 inline-flex items-center gap-2 font-serif text-[18px] tracking-[0.08em] text-[#ecd7a7] transition hover:text-white"
+                className="mt-3 block font-serif text-[14px] tracking-[0.08em] text-[#f5efe6] transition hover:text-[#ecd7a7]"
               >
-                <Phone className="h-3.5 w-3.5" />
                 +7 (983) 181-50-72
               </a>
-              <p className="mt-1 font-sans text-[9.5px] font-medium tracking-[0.26em] text-[#d9bc82] uppercase">
-                Ksenia — Wedding Organizer
+              <p className="mt-0.5 font-serif text-[12px] tracking-[0.14em] text-[#f5efe6]/90 uppercase">
+                Ksenia
               </p>
+            </div>
 
-              {/* White Floral Gazebo Illustration */}
-              <div className="relative mx-auto mt-6 h-[215px] w-[225px] sm:h-[230px] sm:w-[240px]">
-                <Image
-                  src="/images/gazebo.png"
-                  alt="White floral wedding gazebo"
-                  fill
-                  sizes="240px"
-                  className="object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
-                />
-              </div>
+            {/* White Floral Gazebo */}
+            <div className="relative z-10 my-2 h-[240px] w-[260px] flex-1 max-h-[275px]">
+              <Image
+                src="/images/gazebo.png"
+                alt="White floral wedding gazebo"
+                fill
+                sizes="260px"
+                className="object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.4)]"
+              />
+            </div>
 
-              <div className="mt-4">
-                <p className="font-script text-[36px] leading-tight text-gold-gradient text-gold-shadow">
-                  With love,
-                </p>
-                <p className="font-script text-[44px] leading-[1.02] text-gold-gradient text-gold-shadow">
-                  Tamerlan &amp; Anastasia!
-                </p>
-              </div>
-
-              <p className="mt-5 font-sans text-[8px] tracking-[0.28em] text-[#d9bc82]/60 uppercase">
-                Frame {activeSlide.frame} · 26 · 06 · 2026
+            <div className="relative z-10">
+              <p className="font-script text-[44px] leading-[0.95] text-[#f0cfa0] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                With love,
+              </p>
+              <p className="font-script text-[46px] leading-[0.95] text-[#f0cfa0] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                Tamerlan &amp; Anastasia!
               </p>
             </div>
           </div>
