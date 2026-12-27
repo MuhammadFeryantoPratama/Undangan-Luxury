@@ -57,21 +57,21 @@ export function CountdownTimer() {
   ];
 
   return (
-    <div className="px-6 py-9 text-center">
+    <div className="px-6 py-5 text-center">
       <div className="grid grid-cols-4 gap-2">
         {items.map((item) => (
           <div key={item.label} className="flex flex-col items-center">
-            <span className="font-serif text-[34px] leading-none font-normal tracking-tight text-[#8c6a32] italic tabular-nums">
+            <span className="font-serif text-[32px] leading-none font-normal tracking-tight text-[#8c6a32] italic tabular-nums">
               {item.value}
             </span>
-            <span className="mt-2 font-sans text-[9px] font-medium tracking-[0.22em] text-[#5e4636]">
+            <span className="mt-1.5 font-sans text-[8.5px] font-medium tracking-[0.22em] text-[#5e4636]">
               {item.label}
             </span>
           </div>
         ))}
       </div>
       {timeLeft?.isPast && (
-        <p className="mt-4 font-serif text-[14px] italic tracking-wide text-[#8c6a32]">
+        <p className="mt-2.5 font-serif text-[13px] italic tracking-wide text-[#8c6a32]">
           Our celebration date has arrived — thank you for sharing the joy!
         </p>
       )}

@@ -172,7 +172,7 @@ export function WeddingInvitation() {
         ============================================================ */}
         <PageSlide id="page-2" className="bg-[#faf7f2] px-1 pt-2 pb-1">
           <div className="relative flex h-[calc(100dvh-12px)] w-full flex-col justify-between">
-            <div className="relative flex flex-1 flex-col justify-start overflow-hidden rounded-t-[215px] rounded-b-[46px] pb-36 pt-20">
+            <div className="relative flex flex-1 flex-col justify-start overflow-hidden rounded-t-[215px] rounded-b-[46px] pb-24 pt-[72px]">
               <Image
                 src="/images/bg-satin-dark.jpg"
                 alt="Dark satin background"
@@ -183,7 +183,7 @@ export function WeddingInvitation() {
               <div className="absolute inset-0 bg-[#1a0f0a]/20" />
 
               {/* Layered gold chain, pearl swag & central gold tassel (exact native ratios) */}
-              <div className="pointer-events-none absolute -top-5 left-1/2 z-10 w-[104%] aspect-[16/9] -translate-x-1/2">
+              <div className="pointer-events-none absolute -top-5 left-1/2 z-10 w-[102%] aspect-[16/9] -translate-x-1/2">
                 <Image
                   src="/images/gold-chain-thin.png"
                   alt=""
@@ -192,7 +192,7 @@ export function WeddingInvitation() {
                   className="object-contain object-top opacity-90"
                 />
               </div>
-              <div className="pointer-events-none absolute -top-1 left-1/2 z-10 w-[100%] aspect-[16/9] -translate-x-1/2">
+              <div className="pointer-events-none absolute -top-1 left-1/2 z-10 w-[98%] aspect-[16/9] -translate-x-1/2">
                 <Image
                   src="/images/pearl-swag.png"
                   alt="Pearl swag"
@@ -201,22 +201,22 @@ export function WeddingInvitation() {
                   className="object-contain object-top"
                 />
               </div>
-              <div className="pointer-events-none absolute top-0 left-1/2 z-10 w-[44px] aspect-[3/4] -translate-x-1/2">
+              <div className="pointer-events-none absolute top-0 left-1/2 z-10 w-[40px] aspect-[3/4] -translate-x-1/2">
                 <Image
                   src="/images/gold-tassel.png"
                   alt="Gold tassel"
                   fill
-                  sizes="44px"
+                  sizes="40px"
                   className="object-contain object-top"
                 />
               </div>
 
               {/* Greeting */}
               <div className="relative z-10 px-8 text-center">
-                <h2 className="font-script text-[48px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                <h2 className="font-script text-[46px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                   {guestName ? `Dear ${guestName}!` : "Dear Guests!"}
                 </h2>
-                <p className="mx-auto mt-3 max-w-[270px] font-serif text-[12px] leading-[1.55] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+                <p className="mx-auto mt-2 max-w-[265px] font-serif text-[11.5px] leading-[1.5] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
                   We will be happy to share with you the most important day for
                   us — the day our family is born!
                 </p>
@@ -224,21 +224,21 @@ export function WeddingInvitation() {
 
               {/* Date + June 2026 Calendar over big script "June" */}
               <div className="relative z-10 mt-4 px-5 text-center">
-                <p className="font-serif text-[28px] font-light italic tracking-[0.12em] text-[#ecd7a7]">
+                <p className="font-serif text-[26px] font-light italic tracking-[0.12em] text-[#ecd7a7]">
                   26/06/2026
                 </p>
 
-                <div className="relative mt-2">
+                <div className="relative mt-1.5">
                   {/* Large background script month name */}
-                  <p className="pointer-events-none absolute inset-x-0 -top-2 select-none font-script text-[86px] leading-none text-[#e5c989]/30">
+                  <p className="pointer-events-none absolute inset-x-0 -top-2 select-none font-script text-[82px] leading-none text-[#e5c989]/25">
                     June
                   </p>
 
-                  <div className="relative z-10 grid grid-cols-7 gap-y-2 pt-4 text-center">
+                  <div className="relative z-10 grid grid-cols-7 gap-y-1.5 pt-3 text-center">
                     {WEEK_DAYS.map((day) => (
                       <div
                         key={day}
-                        className="font-sans text-[8.5px] font-medium tracking-[0.14em] text-[#f5efe6]/85"
+                        className="font-sans text-[8px] font-medium tracking-[0.14em] text-[#f5efe6]/85"
                       >
                         {day}
                       </div>
@@ -249,7 +249,7 @@ export function WeddingInvitation() {
                       return (
                         <div
                           key={day}
-                          className="relative flex h-7 items-center justify-center"
+                          className="relative flex h-6.5 items-center justify-center"
                         >
                           {isWeddingDay && (
                             <Heart
@@ -258,7 +258,7 @@ export function WeddingInvitation() {
                             />
                           )}
                           <span
-                            className={`relative z-10 font-serif text-[15px] italic tabular-nums ${
+                            className={`relative z-10 font-serif text-[14.5px] italic tabular-nums ${
                               isWeddingDay
                                 ? "font-bold text-white"
                                 : "text-[#f5efe6]/95"
@@ -272,20 +272,21 @@ export function WeddingInvitation() {
                   </div>
                 </div>
               </div>
-              {/* Floral & gold ribbon tucked cleanly beneath calendar (never covering dates) */}
-              <div className="pointer-events-none absolute -bottom-6 -left-2 z-[5] aspect-square w-[82%]">
+
+              {/* Floral & gold ribbon tucked neatly at bottom edge (never covers calendar) */}
+              <div className="pointer-events-none absolute -bottom-2 -left-1 z-[5] aspect-square w-[250px]">
                 <Image
                   src="/images/floral-ribbon.png"
                   alt="White roses and gold satin ribbon"
                   fill
-                  sizes="340px"
-                  className="object-contain object-bottom"
+                  sizes="250px"
+                  className="object-contain object-left-bottom"
                 />
               </div>
             </div>
 
             {/* Countdown Timer on clean ivory background */}
-            <div className="relative z-10 pt-2">
+            <div className="relative z-10">
               <CountdownTimer />
             </div>
           </div>
@@ -478,32 +479,32 @@ export function WeddingInvitation() {
             <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
             {/* Floral & gold ribbon flipped vertically so roses sit top-left and ribbon drapes down right */}
-            <div className="pointer-events-none absolute -top-4 -left-2 z-10 w-[106%] aspect-square">
+            <div className="pointer-events-none absolute -top-5 -left-3 z-10 aspect-square w-[310px]">
               <Image
                 src="/images/floral-ribbon.png"
                 alt="Floral gold ribbon"
                 fill
-                sizes="440px"
-                className="origin-center -scale-y-100 object-contain object-bottom"
+                sizes="310px"
+                className="origin-center -scale-y-100 object-contain object-left-bottom"
               />
             </div>
 
-            <div className="relative z-10 mt-32">
-              <h2 className="font-script text-[54px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+            <div className="relative z-10 mt-24">
+              <h2 className="font-script text-[52px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 Wishes
               </h2>
 
-              <p className="mx-auto mt-5 max-w-[270px] font-serif text-[13px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
+              <p className="mx-auto mt-4 max-w-[270px] font-serif text-[13px] leading-[1.6] tracking-[0.06em] text-[#f5efe6]/90 uppercase">
                 So that our hands are free for hugs, we will be happy with light
                 gifts in envelopes
               </p>
 
-              <div className="relative mx-auto my-2 aspect-[16/9] w-[225px]">
+              <div className="relative mx-auto my-1 aspect-[16/9] w-[215px]">
                 <Image
                   src="/images/ornament-divider.png"
                   alt="Gold ornament divider"
                   fill
-                  sizes="225px"
+                  sizes="215px"
                   className="object-contain"
                 />
               </div>
@@ -513,12 +514,12 @@ export function WeddingInvitation() {
                 decide to gift a bottle of wine for our family collection
               </p>
 
-              <div className="relative mx-auto mt-2 aspect-[16/9] w-[225px]">
+              <div className="relative mx-auto mt-1 aspect-[16/9] w-[215px]">
                 <Image
                   src="/images/ornament-divider.png"
                   alt="Gold ornament divider"
                   fill
-                  sizes="225px"
+                  sizes="215px"
                   className="object-contain"
                 />
               </div>
@@ -541,17 +542,17 @@ export function WeddingInvitation() {
             />
             <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            <div className="pointer-events-none absolute -top-4 -left-2 z-10 w-[106%] aspect-square">
+            <div className="pointer-events-none absolute -top-5 -left-3 z-10 aspect-square w-[310px]">
               <Image
                 src="/images/floral-ribbon.png"
                 alt="Floral gold ribbon"
                 fill
-                sizes="440px"
-                className="origin-center -scale-y-100 object-contain object-bottom"
+                sizes="310px"
+                className="origin-center -scale-y-100 object-contain object-left-bottom"
               />
             </div>
 
-            <div className="relative z-10 mt-32">
+            <div className="relative z-10 mt-24">
               <h2 className="font-script text-[54px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 Wishes
               </h2>
