@@ -172,7 +172,7 @@ export function WeddingInvitation() {
         ============================================================ */}
         <PageSlide id="page-2" className="bg-[#faf7f2] px-1 pt-2 pb-1">
           <div className="relative flex h-[calc(100dvh-12px)] w-full flex-col justify-between">
-            <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-t-[215px] rounded-b-[46px] pb-32 pt-20">
+            <div className="relative flex flex-1 flex-col justify-start overflow-hidden rounded-t-[215px] rounded-b-[46px] pb-36 pt-20">
               <Image
                 src="/images/bg-satin-dark.jpg"
                 alt="Dark satin background"
@@ -223,7 +223,7 @@ export function WeddingInvitation() {
               </div>
 
               {/* Date + June 2026 Calendar over big script "June" */}
-              <div className="relative z-10 mt-6 px-5 text-center">
+              <div className="relative z-10 mt-4 px-5 text-center">
                 <p className="font-serif text-[28px] font-light italic tracking-[0.12em] text-[#ecd7a7]">
                   26/06/2026
                 </p>
@@ -272,13 +272,13 @@ export function WeddingInvitation() {
                   </div>
                 </div>
               </div>
-              {/* Large floral & gold ribbon sweeping across bottom edge (roses bottom-left, ribbon up right) */}
-              <div className="pointer-events-none absolute -bottom-1 -left-1 z-10 aspect-square w-[104%]">
+              {/* Floral & gold ribbon tucked cleanly beneath calendar (never covering dates) */}
+              <div className="pointer-events-none absolute -bottom-6 -left-2 z-[5] aspect-square w-[82%]">
                 <Image
                   src="/images/floral-ribbon.png"
                   alt="White roses and gold satin ribbon"
                   fill
-                  sizes="430px"
+                  sizes="340px"
                   className="object-contain object-bottom"
                 />
               </div>
