@@ -172,7 +172,7 @@ export function WeddingInvitation() {
         ============================================================ */}
         <PageSlide id="page-2" className="bg-[#faf7f2] px-1 pt-2 pb-1">
           <div className="relative flex h-[calc(100dvh-12px)] w-full flex-col justify-between">
-            <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-t-[215px] rounded-b-[46px] pb-16 pt-24">
+            <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-t-[215px] rounded-b-[46px] pb-32 pt-20">
               <Image
                 src="/images/bg-satin-dark.jpg"
                 alt="Dark satin background"
@@ -272,23 +272,20 @@ export function WeddingInvitation() {
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Large floral & gold ribbon sweeping across bottom edge */}
-            <div className="pointer-events-none relative z-20 -mt-28 -mb-4 flex items-end justify-start">
-              <div className="relative -ml-2 h-[155px] w-[265px]">
+              {/* Large floral & gold ribbon sweeping across bottom edge (roses bottom-left, ribbon up right) */}
+              <div className="pointer-events-none absolute -bottom-1 -left-1 z-10 aspect-square w-[104%]">
                 <Image
                   src="/images/floral-ribbon.png"
                   alt="White roses and gold satin ribbon"
                   fill
-                  sizes="265px"
-                  className="object-contain object-left-bottom"
+                  sizes="430px"
+                  className="object-contain object-bottom"
                 />
               </div>
             </div>
 
             {/* Countdown Timer on clean ivory background */}
-            <div className="relative z-10 -mt-4">
+            <div className="relative z-10 pt-2">
               <CountdownTimer />
             </div>
           </div>
@@ -418,18 +415,18 @@ export function WeddingInvitation() {
         ============================================================ */}
         <PageSlide id="page-5" className="bg-[#faf7f2]">
           <div className="relative flex h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-4 text-center">
-            {/* Flowing gold satin ribbon across top & curving right */}
-            <div className="pointer-events-none absolute -top-2 left-1/2 h-[185px] w-[112%] -translate-x-1/2">
+            {/* Flowing gold satin ribbon spanning edge-to-edge across top & right */}
+            <div className="pointer-events-none absolute -top-3 -left-[4%] w-[108%] aspect-[16/9]">
               <Image
                 src="/images/gold-ribbon.png"
                 alt="Gold satin ribbon"
                 fill
-                sizes="480px"
+                sizes="470px"
                 className="object-contain object-top"
               />
             </div>
 
-            <div className="relative z-10 mt-14 w-full max-w-[385px]">
+            <div className="relative z-10 mt-24 w-full max-w-[385px]">
               <h2 className="font-script text-[54px] leading-tight text-[#4a3525]">
                 Dress Code
               </h2>
@@ -480,18 +477,18 @@ export function WeddingInvitation() {
             />
             <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            {/* Large floral & gold ribbon sweeping across top-left */}
-            <div className="pointer-events-none absolute -top-6 -left-6 z-10 h-[220px] w-[340px]">
+            {/* Floral & gold ribbon flipped vertically so roses sit top-left and ribbon drapes down right */}
+            <div className="pointer-events-none absolute -top-4 -left-2 z-10 w-[106%] aspect-square">
               <Image
                 src="/images/floral-ribbon.png"
                 alt="Floral gold ribbon"
                 fill
-                sizes="340px"
-                className="object-contain object-left-top"
+                sizes="440px"
+                className="origin-center -scale-y-100 object-contain object-bottom"
               />
             </div>
 
-            <div className="relative z-10 mt-20">
+            <div className="relative z-10 mt-32">
               <h2 className="font-script text-[54px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 Wishes
               </h2>
@@ -544,17 +541,17 @@ export function WeddingInvitation() {
             />
             <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            <div className="pointer-events-none absolute -top-6 -left-6 z-10 h-[220px] w-[340px]">
+            <div className="pointer-events-none absolute -top-4 -left-2 z-10 w-[106%] aspect-square">
               <Image
                 src="/images/floral-ribbon.png"
                 alt="Floral gold ribbon"
                 fill
-                sizes="340px"
-                className="object-contain object-left-top"
+                sizes="440px"
+                className="origin-center -scale-y-100 object-contain object-bottom"
               />
             </div>
 
-            <div className="relative z-10 mt-20">
+            <div className="relative z-10 mt-32">
               <h2 className="font-script text-[54px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 Wishes
               </h2>
