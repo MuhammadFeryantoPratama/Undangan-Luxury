@@ -47,18 +47,18 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
   return (
     <div className="relative flex h-[100dvh] w-full flex-col items-center justify-center bg-[#faf7f2] px-2 text-center">
       <div className="relative mx-auto flex w-full max-w-[390px] flex-col items-center">
-        {/* Oval Gold Frame */}
-        <div className="relative flex w-full aspect-[3/3.9] max-w-[385px] flex-col items-center justify-start pt-[78px] sm:pt-[86px]">
+        {/* Oval Gold Frame (exact native 3:4 ratio) */}
+        <div className="relative flex w-full aspect-[3/4] max-w-[355px] flex-col items-center justify-start pt-[78px] sm:pt-[86px]">
           <Image
             src="/images/frame-oval-gold.png"
             alt="Gold oval frame"
             fill
-            sizes="385px"
+            sizes="355px"
             className="pointer-events-none select-none object-contain"
           />
 
           <div className="relative z-10 flex flex-col items-center px-12 text-center sm:px-14">
-            <h2 className="font-script text-[52px] leading-none text-[#4a3525] sm:text-[58px]">
+            <h2 className="font-script text-[52px] leading-none text-[#4a3525] sm:text-[56px]">
               RSVP
             </h2>
             <p className="mt-4 font-serif text-[12px] leading-[1.45] tracking-[0.06em] text-[#4a3525] uppercase sm:text-[13px]">
@@ -72,7 +72,7 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
             </p>
           </div>
 
-          {/* Open Cream Envelope with Wax Seal overlapping bottom of oval */}
+          {/* Open Cream Envelope with Wax Seal (exact native 1:1 ratio) */}
           <motion.button
             type="button"
             onClick={() => {
@@ -82,18 +82,18 @@ export function RsvpSection({ guestName = "" }: RsvpSectionProps) {
             whileHover={{ y: -4, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             aria-label="Open RSVP form"
-            className="group absolute -bottom-16 z-20 flex flex-col items-center focus:outline-none cursor-pointer sm:-bottom-18"
+            className="group absolute -bottom-[52px] z-20 flex flex-col items-center focus:outline-none cursor-pointer"
           >
-            <div className="relative h-[225px] w-[245px] drop-shadow-[0_14px_26px_rgba(42,26,18,0.22)] transition-transform duration-300 sm:h-[245px] sm:w-[265px]">
+            <div className="relative w-[220px] aspect-square drop-shadow-[0_14px_26px_rgba(42,26,18,0.22)] transition-transform duration-300 sm:w-[235px]">
               <Image
                 src="/images/envelope-seal.png"
                 alt="Open RSVP envelope"
                 fill
-                sizes="265px"
+                sizes="235px"
                 className="object-contain"
               />
             </div>
-            <span className="pointer-events-none absolute bottom-5 font-serif text-[11px] tracking-[0.14em] text-[#6d5442] uppercase transition-colors group-hover:text-[#3a281d]">
+            <span className="pointer-events-none absolute bottom-[34px] font-serif text-[10.5px] tracking-[0.14em] text-[#6d5442] uppercase transition-colors group-hover:text-[#3a281d]">
               Tap to Open
             </span>
           </motion.button>

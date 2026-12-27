@@ -133,25 +133,25 @@ export function WeddingInvitation() {
               </motion.div>
             </div>
 
-            {/* Baroque Gold Flourish hanging right on the curved bottom edge */}
+            {/* Baroque Gold Flourish hanging right on the curved bottom edge (native 1:1) */}
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="pointer-events-none relative z-20 mx-auto -mt-[46px] h-[96px] w-[196px]"
+              className="pointer-events-none relative z-20 mx-auto -mt-[84px] aspect-square w-[180px] shrink-0"
             >
               <Image
                 src="/images/frame-round-gold.png"
                 alt="Gold baroque flourish"
                 fill
                 priority
-                sizes="196px"
+                sizes="180px"
                 className="object-contain"
               />
             </motion.div>
 
             {/* Clean ivory bottom strip with italic gold date */}
-            <div className="flex flex-1 flex-col items-center justify-center pb-8 text-center">
+            <div className="flex flex-1 flex-col items-center justify-center pb-8 pt-2 text-center">
               <p className="font-serif text-[34px] font-medium italic tracking-[0.12em] text-[#9b7438] drop-shadow-[0_3px_8px_rgba(155,116,56,0.28)] sm:text-[38px]">
                 26 / 06 / 2026
               </p>
@@ -182,32 +182,32 @@ export function WeddingInvitation() {
               />
               <div className="absolute inset-0 bg-[#1a0f0a]/20" />
 
-              {/* Layered gold chain, pearl swag & central gold tassel */}
-              <div className="pointer-events-none absolute -top-2 left-1/2 z-10 h-[115px] w-[114%] -translate-x-1/2">
+              {/* Layered gold chain, pearl swag & central gold tassel (exact native ratios) */}
+              <div className="pointer-events-none absolute -top-5 left-1/2 z-10 w-[104%] aspect-[16/9] -translate-x-1/2">
                 <Image
                   src="/images/gold-chain-thin.png"
                   alt=""
                   fill
-                  sizes="480px"
-                  className="object-contain opacity-90"
+                  sizes="440px"
+                  className="object-contain object-top opacity-90"
                 />
               </div>
-              <div className="pointer-events-none absolute top-0 left-1/2 z-10 h-[112px] w-[110%] -translate-x-1/2">
+              <div className="pointer-events-none absolute -top-1 left-1/2 z-10 w-[100%] aspect-[16/9] -translate-x-1/2">
                 <Image
                   src="/images/pearl-swag.png"
                   alt="Pearl swag"
                   fill
-                  sizes="460px"
-                  className="object-contain"
+                  sizes="420px"
+                  className="object-contain object-top"
                 />
               </div>
-              <div className="pointer-events-none absolute -top-1 left-1/2 z-10 h-[86px] w-[54px] -translate-x-1/2">
+              <div className="pointer-events-none absolute top-0 left-1/2 z-10 w-[44px] aspect-[3/4] -translate-x-1/2">
                 <Image
                   src="/images/gold-tassel.png"
                   alt="Gold tassel"
                   fill
-                  sizes="54px"
-                  className="object-contain"
+                  sizes="44px"
+                  className="object-contain object-top"
                 />
               </div>
 
@@ -309,18 +309,18 @@ export function WeddingInvitation() {
             />
             <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            {/* Liquid Gold & Cream Tear Edge across top */}
-            <div className="pointer-events-none relative z-10 -mt-2 h-[150px] w-full shrink-0">
+            {/* Liquid Gold & Cream Tear Edge across top (exact native 16:9 ratio) */}
+            <div className="pointer-events-none relative z-10 -mt-1 w-full aspect-[16/9] shrink-0">
               <Image
                 src="/images/gold-tear-edge.png"
                 alt="Gold torn paint edge"
                 fill
                 sizes="430px"
-                className="object-cover object-top"
+                className="object-contain object-top"
               />
             </div>
 
-            <div className="relative z-10 mt-2 px-6">
+            <div className="relative z-10 -mt-16 px-6">
               <h2 className="font-script text-[52px] leading-tight text-gold-gradient drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 The Venue
               </h2>
@@ -336,19 +336,19 @@ export function WeddingInvitation() {
                 href="https://maps.google.com/?q=189+Lesnaya+Street+Krasnoyarsk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-block rounded-full bg-[#f6efe6] px-16 py-2.5 font-serif text-[16px] font-medium tracking-[0.16em] text-[#9b7438] uppercase shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:bg-white"
+                className="mt-5 inline-block rounded-full bg-[#f6efe6] px-16 py-2.5 font-serif text-[16px] font-medium tracking-[0.16em] text-[#9b7438] uppercase shadow-[0_6px_18px_rgba(0,0,0,0.25)] transition hover:bg-white"
               >
                 Open Map
               </a>
             </div>
 
-            {/* Crystal Chandelier */}
-            <div className="relative z-10 mt-4 w-[280px] flex-1 max-h-[360px]">
+            {/* Crystal Chandelier (exact native 3:4 ratio) */}
+            <div className="relative z-10 mt-3 w-[235px] aspect-[3/4] shrink-0">
               <Image
                 src="/images/chandelier.png"
                 alt="Crystal chandelier"
                 fill
-                sizes="280px"
+                sizes="235px"
                 className="object-contain object-top drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]"
               />
             </div>
@@ -498,7 +498,7 @@ export function WeddingInvitation() {
                 gifts in envelopes
               </p>
 
-              <div className="relative mx-auto my-8 h-[64px] w-[225px]">
+              <div className="relative mx-auto my-2 aspect-[16/9] w-[225px]">
                 <Image
                   src="/images/ornament-divider.png"
                   alt="Gold ornament divider"
@@ -513,7 +513,7 @@ export function WeddingInvitation() {
                 decide to gift a bottle of wine for our family collection
               </p>
 
-              <div className="relative mx-auto mt-8 h-[64px] w-[225px]">
+              <div className="relative mx-auto mt-2 aspect-[16/9] w-[225px]">
                 <Image
                   src="/images/ornament-divider.png"
                   alt="Gold ornament divider"
@@ -561,7 +561,7 @@ export function WeddingInvitation() {
                 gifts in envelopes
               </p>
 
-              <div className="relative mx-auto my-8 h-[64px] w-[225px]">
+              <div className="relative mx-auto my-2 aspect-[16/9] w-[225px]">
                 <Image
                   src="/images/ornament-divider.png"
                   alt="Gold ornament divider"
@@ -604,32 +604,32 @@ export function WeddingInvitation() {
             />
             <div className="absolute inset-0 bg-[#1a0f0a]/15" />
 
-            {/* Layered gold chain, pearl swag & central gold tassel */}
-            <div className="pointer-events-none absolute -top-2 left-1/2 z-10 h-[112px] w-[114%] -translate-x-1/2">
+            {/* Layered gold chain, pearl swag & central gold tassel (exact native ratios) */}
+            <div className="pointer-events-none absolute -top-5 left-1/2 z-10 w-[104%] aspect-[16/9] -translate-x-1/2">
               <Image
                 src="/images/gold-chain-thin.png"
                 alt=""
                 fill
-                sizes="480px"
-                className="object-contain opacity-90"
+                sizes="440px"
+                className="object-contain object-top opacity-90"
               />
             </div>
-            <div className="pointer-events-none absolute top-0 left-1/2 z-10 h-[110px] w-[110%] -translate-x-1/2">
+            <div className="pointer-events-none absolute -top-1 left-1/2 z-10 w-[100%] aspect-[16/9] -translate-x-1/2">
               <Image
                 src="/images/pearl-swag.png"
                 alt="Pearl swag"
                 fill
-                sizes="460px"
-                className="object-contain"
+                sizes="420px"
+                className="object-contain object-top"
               />
             </div>
-            <div className="pointer-events-none absolute -top-1 left-1/2 z-10 h-[86px] w-[54px] -translate-x-1/2">
+            <div className="pointer-events-none absolute top-0 left-1/2 z-10 w-[44px] aspect-[3/4] -translate-x-1/2">
               <Image
                 src="/images/gold-tassel.png"
                 alt="Gold tassel"
                 fill
-                sizes="54px"
-                className="object-contain"
+                sizes="44px"
+                className="object-contain object-top"
               />
             </div>
 
@@ -648,13 +648,13 @@ export function WeddingInvitation() {
               </p>
             </div>
 
-            {/* White Floral Gazebo */}
-            <div className="relative z-10 my-2 h-[240px] w-[260px] flex-1 max-h-[275px]">
+            {/* White Floral Gazebo (exact native 1:1 ratio) */}
+            <div className="relative z-10 my-2 w-[235px] aspect-square shrink-0">
               <Image
                 src="/images/gazebo.png"
                 alt="White floral wedding gazebo"
                 fill
-                sizes="260px"
+                sizes="235px"
                 className="object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.4)]"
               />
             </div>
